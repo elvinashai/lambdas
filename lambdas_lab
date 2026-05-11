@@ -1,0 +1,76 @@
+#include <iostream>
+#include <array>
+#include <algorithm>
+using namespace std;
+
+void print_array(const array<int, 10>& arr) {
+    for (int n : arr) {
+        cout << n << " ";
+    }
+    cout << endl;
+}
+
+int main() {
+    array<int, 10> original{5, 7, 4, 2, 8, 6, 1, 9, 0, 3};
+    array<int, 10> nums;
+
+    // 1. Default sort (ascending)
+    nums = original;
+    sort(nums.begin(), nums.end());
+    cout << "Default (ascending): ";
+    print_array(nums);
+
+    // 2. std::greater (descending)
+    nums = original;
+    sort(nums.begin(), nums.end(), greater<int>());
+    cout << "greater (descending): ";
+    print_array(nums);
+
+    // 3. std::less (ascending)
+    nums = original;
+    sort(nums.begin(), nums.end(), less<int>());
+    cout << "less (ascending): ";
+    print_array(nums);
+
+    // 4. Lambda (descending)
+    nums = original;
+    sort(nums.begin(), nums.end(), [](int a, int b) {
+        return a > b;
+    });
+    cout << "lambda (descending): ";
+    print_array(nums);
+
+    // 5. Lambda (ascending)
+    nums = original;
+    sort(nums.begin(), nums.end(), [](int a, int b) {
+        return a < b;
+    });
+    cout << "lambda (ascending): ";
+    print_array(nums);
+
+    // 6. Custom struct (ascending)
+    struct CustomLess {
+        bool operator()(int a, int b) const {
+            return a < b;
+        }
+    };
+
+    nums = original;
+    sort(nums.begin(), nums.end(), CustomLess());
+    cout << "struct (ascending): ";
+    print_array(nums);
+
+    // 7. Custom struct (descending)
+    struct CustomGreater {
+        bool operator()(int a, int b) const {
+            return a > b;
+        }
+    };
+
+    nums = original;
+    sort(nums.begin(), nums.end(), CustomGreater());
+    cout << "struct (descending): ";
+    print_array(nums);
+
+    return 0;
+}
